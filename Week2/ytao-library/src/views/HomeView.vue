@@ -1,25 +1,65 @@
 <template>
-    <div class="container mt-5">
         <div class="row">
-            <div class="col-md-8 offset-2">
-                <h1 class="text-center">User Information Form</h1>
+            <div class="col-md-8 offset-md-2">
+                <h1 class="text-center">📚 W5. Library Registration Form</h1>
+                <p class="text-center">Let's build some more advanced features into our form.</p>
+
                 <form @submit.prevent="submitForm">
                     <div class="row mb-3">
                         <div class="col-6">
                             <label for="username" class="form-label">Username</label>
-                            <input type="text" class="form-control" id="username"
+                            <input 
+                                type="text" 
+                                class="form-control" 
+                                id="username"
                                 @blur="() => validateName(true)"
                                 @input="() => validateName(false)"
-                                v-model="formData.username" />
-                                <div v-if="errors.username" class="text-danger">{{ errors.username }}</div>
+                                v-model="formData.username" 
+                            />
+                            <div v-if="errors.username" class="text-danger">{{ errors.username }}</div>
                         </div>
+
+                        <div class="col-6">
+                            <label for="gender" class="form-label">Gender</label>
+                            <select
+                                class="form-select" 
+                                id="gender" 
+                                v-model="formData.gender"
+                                @change="validateGender"
+                                @blur="validateGender"
+                            >
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div v-if="errors.gender" class="text-danger">{{ errors.gender }}</div>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
                         <div class="col-6">
                             <label for="password" class="form-label">Password</label>
-                            <input type="password" class="form-control" id="password"
+                            <input 
+                                type="password" 
+                                class="form-control" 
+                                id="password"
                                 @blur="() => validatePassword(true)"
                                 @input="() => validatePassword(false)"
-                                v-model="formData.password" />
+                                v-model="formData.password" 
+                            />
                             <div v-if="errors.password" class="text-danger">{{ errors.password }}</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="confirmPassword" class="form-label">Confirm password</label>
+                            <input
+                                type="password"
+                                class="form-control"
+                                id="confirmPassword"
+                                v-model="formData.confirmPassword"
+                                @blur="() => validateConfirmPassword(true)"
+                                @input="() => validateConfirmPassword(false)"
+                            />
+                            <div v-if="errors.confirmPassword" class="text-danger">{{ errors.confirmPassword }}</div>
                         </div>
                     </div>
                     <div class="row mb-3">
@@ -37,25 +77,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-6">
-                            <label for="gender" class="form-label">Gender</label>
-                            <select
-                                class="form-select" 
-                                id="gender" 
-                                v-model="formData.gender"
-                                @change="validateGender"
-                                @blur="validateGender"
-                            >
-                                <option value="male">Male</option>
-                                <option value="female">Female</option>
-                                <option value="other">Other</option>
-                            </select>
-                            <div v-if="errors.gender" class="text-danger">{{ errors.gender }}</div>
-                        </div>
+                        
                     </div>
                     <div class="mb-3">
                         <label for="reason" class="form-label">Reason for joining</label>
-                        <textarea class="form-control" 
+                        <textarea 
+                            class="form-control" 
                             id="reason" 
                             rows="3" 
                             v-model="formData.reason"
@@ -63,6 +90,7 @@
                             @input="() => validateReason(false)"
                         ></textarea>
                         <div v-if="errors.reason" class="text-danger">{{ errors.reason }}</div>
+                        <div v-if="reasonFriendMessage" class="text-success">{{ reasonFriendMessage }}</div>
                     </div>
                     <div class="text-center">
                         <button type="submit" class="btn btn-primary me-2">Submit</button>
@@ -72,7 +100,6 @@
                 </form>
             </div>
         </div>
-    </div>
     <div class="row mt-5" v-if="submittedCards.length">
         <div class="col-md-10 offset-md-1">
             <DataTable :value="submittedCards" tableStyle="min-width: 50rem">
@@ -100,6 +127,7 @@ import Column from 'primevue/column'
 const createEmptyFormData = () => ({
   username: '',
   password: '',
+  confirmPassword: '',
   isAustralian: false,
   reason: '',
   gender: ''
@@ -107,10 +135,12 @@ const createEmptyFormData = () => ({
 
 const formData = ref(createEmptyFormData())
 const submittedCards = ref([])
+const reasonFriendMessage = ref('')
 
 const submitForm = () => {
   validateName(true);
   validatePassword(true);
+  validateConfirmPassword(true)
   validateGender();
   validateReason(true);
     if (
@@ -126,11 +156,13 @@ const submitForm = () => {
 
 const clearForm = () => {
   formData.value = createEmptyFormData()
+  reasonFriendMessage.value = ''
 }
 
 const errors = ref({
     username: null,
     password: null,
+    confirmPassword: null,
     resident: null,
     gender: null,
     reason: null,
@@ -167,6 +199,14 @@ const validatePassword = (blur) => {
     }
 };
 
+const validateConfirmPassword = (blur) => {
+  if (formData.value.confirmPassword !== formData.value.password) {
+    if (blur) errors.value.confirmPassword = 'Passwords do not match.'
+  } else {
+    errors.value.confirmPassword = null
+  }
+}
+
 const validateResident = () => {
   if (formData.value.isAustralian) {
     errors.value.resident = "Make sure of your choice";
@@ -189,24 +229,17 @@ const validateReason = (blur) => {
   } else {
     errors.value.reason = null;
   }
+
+  if (formData.value.reason.toLowerCase().includes('friend')) {
+    reasonFriendMessage.value = "Great to have a friend";
+  } else {
+    reasonFriendMessage.value = "";
+  }
 };
 
 </script>
 
 <style scoped>
 /* Our logic will go here */
-    .card {
-    border: 1px solid #ccc;
-    border-radius: 10px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    }
-    .card-header {
-    background-color: #275FDA;
-    color: white;
-    padding: 10px;
-    border-radius: 10px 10px 0 0;
-    }
-    .list-group-item {
-    padding: 10px;
-    }
+
 </style>
