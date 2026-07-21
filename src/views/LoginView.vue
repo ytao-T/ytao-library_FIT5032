@@ -145,10 +145,17 @@ const handleLogin = async () => {
             <div
               class="alert alert-info mt-4 mb-0"
             >
-              <strong>Demo account</strong>
+              <strong>Demo accounts</strong>
 
-              <div>Username: admin</div>
-              <div>Password: library123</div>
+              <div class="mt-2">
+                <span class="badge bg-danger me-1">Admin</span>
+                admin / library123
+              </div>
+
+              <div>
+                <span class="badge bg-secondary me-1">User</span>
+                user / user1234
+              </div>
             </div>
           </div>
         </div>

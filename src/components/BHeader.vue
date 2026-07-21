@@ -1,4 +1,6 @@
 <script setup>
+import { computed } from 'vue'
+
 import {
   RouterLink,
   useRouter
@@ -11,8 +13,13 @@ const router = useRouter()
 const {
   isAuthenticated,
   currentUser,
+  currentRole,
   logout
 } = useAuth()
+
+const isAdmin = computed(
+  () => currentRole.value === 'admin'
+)
 
 const handleLogout = async () => {
   logout()
@@ -101,6 +108,13 @@ const handleLogout = async () => {
                   <strong>
                     {{ currentUser }}
                   </strong>
+
+                  <span
+                    v-if="isAdmin"
+                    class="badge bg-danger ms-1"
+                  >
+                    Admin
+                  </span>
                 </span>
               </li>
 
