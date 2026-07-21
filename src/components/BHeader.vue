@@ -1,52 +1,141 @@
+<script setup>
+import {
+  RouterLink,
+  useRouter
+} from 'vue-router'
+
+import { useAuth } from '../auth'
+
+const router = useRouter()
+
+const {
+  isAuthenticated,
+  currentUser,
+  logout
+} = useAuth()
+
+const handleLogout = async () => {
+  logout()
+  await router.push('/login')
+}
+</script>
+
 <template>
-  <!-- Using Bootstrap's Header template (starter code) -->
-  <!-- https://getbootstrap.com/docs/5.0/examples/headers/ -->
-  <div class="container">
-    <header class="d-flex justify-content-center py-3">
-      <ul class="nav nav-pills">
-        <li class="nav-item">
-          <a href="#" class="nav-link active" aria-current="page">Home (Week 4)</a>
-        </li>
-        <li class="nav-item"><a href="#" class="nav-link">About</a></li>
-        <li class="nav-item"><a href="#" class="nav-link">Contact us</a></li>
-      </ul>
-    </header>
-  </div>
+  <header>
+    <nav
+      class="navbar navbar-expand-md bg-white border-bottom py-3"
+    >
+      <div class="container">
+        <RouterLink
+          to="/"
+          class="navbar-brand fw-semibold"
+        >
+          NoMash Library
+        </RouterLink>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavigation"
+          aria-controls="mainNavigation"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          id="mainNavigation"
+          class="collapse navbar-collapse"
+        >
+          <ul
+            class="navbar-nav ms-auto align-items-md-center gap-md-1"
+          >
+            <li class="nav-item">
+              <RouterLink
+                to="/"
+                class="nav-link"
+                exact-active-class="active"
+              >
+                Home
+              </RouterLink>
+            </li>
+
+            <template v-if="isAuthenticated">
+              <li class="nav-item">
+                <RouterLink
+                  to="/about"
+                  class="nav-link"
+                  active-class="active"
+                >
+                  Members Area
+                </RouterLink>
+              </li>
+
+              <li class="nav-item">
+                <RouterLink
+                  to="/Firelogin"
+                  class="nav-link"
+                  active-class="active"
+                >
+                  Firebase Login
+                </RouterLink>
+              </li>
+
+              <li class="nav-item">
+                <RouterLink
+                  to="/FireRegister"
+                  class="nav-link"
+                  active-class="active"
+                >
+                  Firebase Register
+                </RouterLink>
+              </li>
+
+              <li class="nav-item">
+                <span
+                  class="navbar-text px-md-2"
+                >
+                  Signed in as
+                  <strong>
+                    {{ currentUser }}
+                  </strong>
+                </span>
+              </li>
+
+              <li class="nav-item">
+                <button
+                  type="button"
+                  class="btn btn-outline-danger btn-sm"
+                  @click="handleLogout"
+                >
+                  Logout
+                </button>
+              </li>
+            </template>
+
+            <li
+              v-else
+              class="nav-item"
+            >
+              <RouterLink
+                to="/login"
+                class="btn btn-primary btn-sm"
+              >
+                Login
+              </RouterLink>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
 </template>
 
 <style scoped>
-.b-example-divider {
-  height: 3rem;
-  background-color: rgba(0, 0, 0, 0.1);
-  border: solid rgba(0, 0, 0, 0.15);
-  border-width: 1px 0;
-  box-shadow:
-    inset 0 0.5em 1.5em rgba(0, 0, 0, 0.1),
-    inset 0 0.125em 0.5em rgba(0, 0, 0, 0.15);
-}
-
-.form-control-dark {
-  color: #fff;
-  background-color: var(--bs-dark);
-  border-color: var(--bs-gray);
-}
-.form-control-dark:focus {
-  color: #fff;
-  background-color: var(--bs-dark);
-  border-color: #fff;
-  box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.25);
-}
-
-.bi {
-  vertical-align: -0.125em;
-  fill: currentColor;
-}
-
-.text-small {
-  font-size: 85%;
-}
-
-.dropdown-toggle {
-  outline: 0;
+.nav-link.active {
+  color: #0d6efd;
+  font-weight: 600;
 }
 </style>

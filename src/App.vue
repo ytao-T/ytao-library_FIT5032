@@ -1,45 +1,57 @@
 <script setup>
-import JSONLab from './components/JSONLab.vue'
+import { RouterView } from 'vue-router'
 import BHeader from './components/BHeader.vue'
-import LibraryRegistrationForm from './components/LibraryRegistrationForm.vue'
 </script>
 
 <template>
-  <header>
+  <div class="app-shell">
     <BHeader />
-  </header>
 
-  <main>
-    <LibraryRegistrationForm />
-    <!-- <JSONLab /> -->
-  </main>
+    <main class="container app-container">
+      <RouterView />
+    </main>
+  </div>
 </template>
 
-<style scoped>
-/* header {
-  line-height: 1.5;
+<style>
+html,
+body,
+#app {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+body {
+  color: #212529;
+  background-color: #ffffff;
+  font-family:
+    'Segoe UI',
+    Tahoma,
+    Geneva,
+    Verdana,
+    sans-serif;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.app-shell {
+  width: 100%;
+  min-height: 100vh;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+.app-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
+@media (max-width: 767.98px) {
+  .app-container {
+    padding-top: 30px;
+    padding-right: 16px;
+    padding-bottom: 30px;
+    padding-left: 16px;
   }
-} */
+}
 </style>
