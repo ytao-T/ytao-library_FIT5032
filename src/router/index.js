@@ -10,6 +10,7 @@ import AccessDeniedView from '../views/AccessDeniedView.vue'
 import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import AddBookView from '../views/AddBookView.vue'
+import EditBookView from '../views/EditBookView.vue'
 
 import { useAuth } from '../auth'
 
@@ -60,6 +61,11 @@ const router = createRouter({
         path: '/addbook',
         name: 'AddBook',
         component: AddBookView
+    },
+    {
+        path: '/editbook/:id',
+        name: 'EditBook',
+        component: EditBookView
     }
   ],
 
