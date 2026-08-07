@@ -11,6 +11,9 @@ import FirebaseSigninView from '@/views/FirebaseSigninView.vue'
 import FirebaseRegisterView from '@/views/FirebaseRegisterView.vue'
 import AddBookView from '../views/AddBookView.vue'
 import EditBookView from '../views/EditBookView.vue'
+import WeatherView from '../views/WeatherView.vue'
+import CountBookAPI from '../views/CountBookAPI.vue';
+import GetAllBookAPI from '../views/GetAllBookAPI.vue';
 
 import { useAuth } from '../auth'
 
@@ -66,6 +69,21 @@ const router = createRouter({
         path: '/editbook/:id',
         name: 'EditBook',
         component: EditBookView
+    },
+    {
+      path: '/WeatherCheck',
+      name: 'WeatherView',
+      component: WeatherView
+    },
+    {
+      path: '/CountBookAPI',
+      name: 'CountBookAPI',
+      component: CountBookAPI
+    },
+    {
+      path: '/GetAllBookAPI',
+      name: 'GetAllBookAPI',
+      component: GetAllBookAPI
     }
   ],
 

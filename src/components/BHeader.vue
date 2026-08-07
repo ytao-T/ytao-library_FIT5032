@@ -69,6 +69,36 @@ const handleLogout = async () => {
               </RouterLink>
             </li>
 
+            <li class="nav-item">
+              <RouterLink
+                to="/WeatherCheck"
+                class="nav-link"
+                active-class="active"
+              >
+                Get Weather
+              </RouterLink>
+            </li>
+
+            <li class="nav-item">
+              <RouterLink
+                to="/CountBookAPI"
+                class="nav-link"
+                active-class="active"
+              >
+                Count Book API
+              </RouterLink>
+            </li>
+
+            <li class="nav-item">
+              <RouterLink
+                to="/GetAllBookAPI"
+                class="nav-link"
+                active-class="active"
+              >
+                Get All Book API
+              </RouterLink>
+            </li>
+
             <template v-if="isAuthenticated">
               <li class="nav-item">
                 <RouterLink
