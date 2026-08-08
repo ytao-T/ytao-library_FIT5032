@@ -6,12 +6,12 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyAapSD6DiIFtg4gk4Q5siCQzByqA_oMb6s",
-  authDomain: "yitongtao-36970018.firebaseapp.com",
-  projectId: "yitongtao-36970018",
-  storageBucket: "yitongtao-36970018.firebasestorage.app",
-  messagingSenderId: "3221418609",
-  appId: "1:3221418609:web:486f7ec0600f96acb6a1d0"
+  apiKey: "AIzaSyABUdgiJUIDTgWH6bNg0otItEITJvwUhjI",
+  authDomain: "fit5032-library-8af95.firebaseapp.com",
+  projectId: "fit5032-library-8af95",
+  storageBucket: "fit5032-library-8af95.firebasestorage.app",
+  messagingSenderId: "5550613129",
+  appId: "1:5550613129:web:3b2504b7b0d8996324dc58"
 };
 
 // Initialize Firebase

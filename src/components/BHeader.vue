@@ -122,6 +122,26 @@ const handleLogout = async () => {
 
               <li class="nav-item">
                 <RouterLink
+                  to="/GetBookCount"
+                  class="nav-link"
+                  active-class="active"
+                >
+                  Get Book Count
+                </RouterLink>
+              </li>
+
+              <li class="nav-item">
+                <RouterLink
+                  to="/BookShop"
+                  class="nav-link"
+                  active-class="active"
+                >
+                  Book Shop
+                </RouterLink>
+              </li>
+
+              <li class="nav-item">
+                <RouterLink
                   to="/Firelogin"
                   class="nav-link"
                   active-class="active"

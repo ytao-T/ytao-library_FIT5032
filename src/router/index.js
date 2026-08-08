@@ -14,6 +14,8 @@ import EditBookView from '../views/EditBookView.vue'
 import WeatherView from '../views/WeatherView.vue'
 import CountBookAPI from '../views/CountBookAPI.vue';
 import GetAllBookAPI from '../views/GetAllBookAPI.vue';
+import GetBookCountView from '../views/GetBookCountView.vue';
+import BookShopView from '../views/BookShopView.vue';
 
 import { useAuth } from '../auth'
 
@@ -84,6 +86,16 @@ const router = createRouter({
       path: '/GetAllBookAPI',
       name: 'GetAllBookAPI',
       component: GetAllBookAPI
+    },
+    {
+      path: '/GetBookCount',
+      name: 'GetBookCount',
+      component: GetBookCountView
+    },
+    {
+      path: '/BookShop',
+      name: 'BookShop',
+      component: BookShopView
     }
   ],
 
